@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from deeptutor.services.parsing import base, signature
-import deeptutor.services.parsing.service as svc_mod
-from deeptutor.services.parsing.service import ParseService
-from deeptutor.services.parsing.types import ParserError
+from axonai.services.parsing import base, signature
+import axonai.services.parsing.service as svc_mod
+from axonai.services.parsing.service import ParseService
+from axonai.services.parsing.types import ParserError
 
 
 class _FakeParser:

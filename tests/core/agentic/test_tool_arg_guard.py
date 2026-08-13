@@ -20,16 +20,16 @@ from typing import Any
 
 import pytest
 
-from deeptutor.core.agentic.tool_arg_guard import (
+from axonai.core.agentic.tool_arg_guard import (
     missing_args_message,
     missing_required_args,
     required_args,
 )
-from deeptutor.core.agentic.tool_dispatch import dispatch_tool_calls
-from deeptutor.core.context import UnifiedContext
-from deeptutor.core.stream import StreamEvent, StreamEventType
-from deeptutor.core.stream_bus import StreamBus
-from deeptutor.core.tool_protocol import (
+from axonai.core.agentic.tool_dispatch import dispatch_tool_calls
+from axonai.core.context import UnifiedContext
+from axonai.core.stream import StreamEvent, StreamEventType
+from axonai.core.stream_bus import StreamBus
+from axonai.core.tool_protocol import (
     BaseTool,
     ToolDefinition,
     ToolParameter,

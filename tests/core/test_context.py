@@ -2,18 +2,18 @@
 
 from __future__ import annotations
 
-from deeptutor.core.context import Attachment, UnifiedContext
-from deeptutor.core.errors import (
+from axonai.core.context import Attachment, UnifiedContext
+from axonai.core.errors import (
     ConfigurationError,
-    DeepTutorError,
+    AxonAIError,
     EnvironmentConfigError,
     LLMContextError,
     LLMServiceError,
     ServiceError,
     ValidationError,
 )
-from deeptutor.core.stream import StreamEvent, StreamEventType
-from deeptutor.core.trace import (
+from axonai.core.stream import StreamEvent, StreamEventType
+from axonai.core.trace import (
     build_trace_metadata,
     derive_trace_metadata,
     merge_trace_metadata,
@@ -145,18 +145,18 @@ class TestStreamEvent:
 
 class TestErrors:
     def test_base_error_str_without_details(self) -> None:
-        err = DeepTutorError("boom")
+        err = AxonAIError("boom")
         assert str(err) == "boom"
         assert err.details == {}
 
     def test_base_error_str_with_details(self) -> None:
-        err = DeepTutorError("boom", details={"key": "val"})
+        err = AxonAIError("boom", details={"key": "val"})
         assert "key" in str(err)
 
     def test_hierarchy(self) -> None:
-        assert issubclass(ConfigurationError, DeepTutorError)
-        assert issubclass(ValidationError, DeepTutorError)
-        assert issubclass(ServiceError, DeepTutorError)
+        assert issubclass(ConfigurationError, AxonAIError)
+        assert issubclass(ValidationError, AxonAIError)
+        assert issubclass(ServiceError, AxonAIError)
         assert issubclass(LLMServiceError, ServiceError)
         assert issubclass(LLMContextError, LLMServiceError)
         assert issubclass(EnvironmentConfigError, ConfigurationError)

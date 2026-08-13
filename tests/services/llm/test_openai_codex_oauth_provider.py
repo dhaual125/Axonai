@@ -5,10 +5,10 @@ from typing import Any, AsyncIterator
 
 import pytest
 
-from deeptutor.services.codex_auth.constants import CODEX_RESPONSES_URL
-from deeptutor.services.codex_auth.contracts import CodexAuthError, CodexToken
-from deeptutor.services.llm.provider_core import openai_codex_provider as module
-from deeptutor.services.llm.provider_core.openai_codex_provider import (
+from axonai.services.codex_auth.constants import CODEX_RESPONSES_URL
+from axonai.services.codex_auth.contracts import CodexAuthError, CodexToken
+from axonai.services.llm.provider_core import openai_codex_provider as module
+from axonai.services.llm.provider_core.openai_codex_provider import (
     CodexHTTPError,
     OpenAICodexProvider,
 )
@@ -40,7 +40,7 @@ class FakeCodexService:
 
 
 @pytest.mark.asyncio
-async def test_provider_uses_deeptutor_token_service_and_raw_sol_id(
+async def test_provider_uses_axonai_token_service_and_raw_sol_id(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     service = FakeCodexService()

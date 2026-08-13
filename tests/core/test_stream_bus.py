@@ -7,8 +7,8 @@ import json
 
 import pytest
 
-from deeptutor.core.stream import StreamEvent, StreamEventType
-from deeptutor.core.stream_bus import StreamBus
+from axonai.core.stream import StreamEvent, StreamEventType
+from axonai.core.stream_bus import StreamBus
 
 # ---------------------------------------------------------------------------
 # Basic emit / subscribe

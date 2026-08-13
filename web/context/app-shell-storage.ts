@@ -2,17 +2,17 @@
 
 export type AppLanguage = "en" | "zh";
 
-export const ACTIVE_SESSION_STORAGE_KEY = "deeptutor.activeSessionId.tab";
-export const LANGUAGE_STORAGE_KEY = "deeptutor-language";
-export const RESPONSE_LANGUAGE_STORAGE_KEY = "deeptutor-response-language";
-export const SIDEBAR_COLLAPSED_STORAGE_KEY = "deeptutor.sidebarCollapsed";
+export const ACTIVE_SESSION_STORAGE_KEY = "axonai.activeSessionId.tab";
+export const LANGUAGE_STORAGE_KEY = "axonai-language";
+export const RESPONSE_LANGUAGE_STORAGE_KEY = "axonai-response-language";
+export const SIDEBAR_COLLAPSED_STORAGE_KEY = "axonai.sidebarCollapsed";
 export const CHAT_RESPONSE_TIMEOUT_STORAGE_KEY =
-  "deeptutor.chatResponseTimeout";
-export const CODE_BLOCK_THEME_STORAGE_KEY = "deeptutor.code-block-theme";
+  "axonai.chatResponseTimeout";
+export const CODE_BLOCK_THEME_STORAGE_KEY = "axonai.code-block-theme";
 export const CODE_BLOCK_SHOW_LINE_NUMBERS_STORAGE_KEY =
-  "deeptutor.code-block-show-line-numbers";
+  "axonai.code-block-show-line-numbers";
 export const CODE_BLOCK_WRAP_LONG_LINES_STORAGE_KEY =
-  "deeptutor.code-block-wrap-long-lines";
+  "axonai.code-block-wrap-long-lines";
 
 // Mirror of the per-user ``chat_response_timeout`` UI preference. Cached in
 // localStorage so the chat watchdog (a separate provider from Settings) can
@@ -55,11 +55,11 @@ export function writeStoredChatResponseTimeout(seconds: number): void {
   }
 }
 
-export const ACTIVE_SESSION_EVENT = "deeptutor:active-session";
-export const LANGUAGE_EVENT = "deeptutor:language";
-export const RESPONSE_LANGUAGE_EVENT = "deeptutor:response-language";
-export const SIDEBAR_COLLAPSED_EVENT = "deeptutor:sidebar-collapsed";
-export const CODE_BLOCK_SETTINGS_EVENT = "deeptutor:code-block-settings";
+export const ACTIVE_SESSION_EVENT = "axonai:active-session";
+export const LANGUAGE_EVENT = "axonai:language";
+export const RESPONSE_LANGUAGE_EVENT = "axonai:response-language";
+export const SIDEBAR_COLLAPSED_EVENT = "axonai:sidebar-collapsed";
+export const CODE_BLOCK_SETTINGS_EVENT = "axonai:code-block-settings";
 
 export function normalizeLanguage(
   value: string | null | undefined,

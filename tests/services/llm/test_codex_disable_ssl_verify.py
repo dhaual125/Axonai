@@ -13,8 +13,8 @@ from typing import Any
 
 import pytest
 
-from deeptutor.services.llm import openai_http_client
-from deeptutor.services.llm.provider_core import openai_codex_provider
+from axonai.services.llm import openai_http_client
+from axonai.services.llm.provider_core import openai_codex_provider
 
 
 @pytest.fixture(autouse=True)

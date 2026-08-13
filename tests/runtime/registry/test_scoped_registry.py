@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from deeptutor.core.tool_protocol import BaseTool, ToolDefinition, ToolResult
-from deeptutor.runtime.providers.allowlist import Allowlist
-from deeptutor.runtime.registry.scoped_registry import ScopedToolRegistry
-from deeptutor.runtime.registry.tool_registry import ToolRegistry
+from axonai.core.tool_protocol import BaseTool, ToolDefinition, ToolResult
+from axonai.runtime.providers.allowlist import Allowlist
+from axonai.runtime.registry.scoped_registry import ScopedToolRegistry
+from axonai.runtime.registry.tool_registry import ToolRegistry
 
 
 class _Tool(BaseTool):

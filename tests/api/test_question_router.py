@@ -15,7 +15,7 @@ TestClient = pytest.importorskip("fastapi.testclient").TestClient
 @pytest.fixture(autouse=True)
 def _cleanup_question_router_module():
     yield
-    sys.modules.pop("deeptutor.api.routers.question", None)
+    sys.modules.pop("axonai.api.routers.question", None)
 
 
 class _DummyProcessLogEvent:
@@ -38,20 +38,20 @@ def _package(name: str) -> types.ModuleType:
 
 
 def _fake_config_module() -> types.ModuleType:
-    """Stand in for ``deeptutor.services.config``, deferring the rest to the real one.
+    """Stand in for ``axonai.services.config``, deferring the rest to the real one.
 
     Only the two names the question router reads at import time are overridden.
     Everything else resolves to the real attribute, because the websocket
-    handler lazily imports ``deeptutor.api.routers.auth``, which pulls
+    handler lazily imports ``axonai.api.routers.auth``, which pulls
     *unrelated* loaders (auth settings, integrations, …) out of this same
     package. Stubbing those one at a time was whack-a-mole, and skipping them
     left the test passing only when an earlier test had already put
-    ``deeptutor.api.routers.auth`` in ``sys.modules`` — so the lazy import was
+    ``axonai.api.routers.auth`` in ``sys.modules`` — so the lazy import was
     a cache hit that never reached this stand-in. Green in a full run, red on
     its own.
     """
-    real = importlib.import_module("deeptutor.services.config")
-    module = types.ModuleType("deeptutor.services.config")
+    real = importlib.import_module("axonai.services.config")
+    module = types.ModuleType("axonai.services.config")
     module.__getattr__ = lambda name: getattr(real, name)  # PEP 562
     module.PROJECT_ROOT = Path.cwd()
     module.load_config_with_main = lambda *_args, **_kwargs: {}
@@ -59,58 +59,58 @@ def _fake_config_module() -> types.ModuleType:
 
 
 def _load_question_router_module(monkeypatch: pytest.MonkeyPatch):
-    sys.modules.pop("deeptutor.api.routers.question", None)
+    sys.modules.pop("axonai.api.routers.question", None)
 
-    fake_agents = _package("deeptutor.agents")
-    fake_agents_question = types.ModuleType("deeptutor.agents.question")
+    fake_agents = _package("axonai.agents")
+    fake_agents_question = types.ModuleType("axonai.agents.question")
     fake_agents_question.AgentCoordinator = object
     fake_agents.question = fake_agents_question
-    monkeypatch.setitem(sys.modules, "deeptutor.agents", fake_agents)
-    monkeypatch.setitem(sys.modules, "deeptutor.agents.question", fake_agents_question)
+    monkeypatch.setitem(sys.modules, "axonai.agents", fake_agents)
+    monkeypatch.setitem(sys.modules, "axonai.agents.question", fake_agents_question)
 
-    fake_logging = _package("deeptutor.logging")
+    fake_logging = _package("axonai.logging")
     fake_logging.ProcessLogEvent = _DummyProcessLogEvent
     fake_logging.bind_log_context = _noop_context
     fake_logging.capture_process_logs = _noop_context
     fake_logging.current_log_context = lambda: {}
-    monkeypatch.setitem(sys.modules, "deeptutor.logging", fake_logging)
+    monkeypatch.setitem(sys.modules, "axonai.logging", fake_logging)
 
-    monkeypatch.setitem(sys.modules, "deeptutor.services.config", _fake_config_module())
+    monkeypatch.setitem(sys.modules, "axonai.services.config", _fake_config_module())
 
-    fake_llm_package = _package("deeptutor.services.llm")
-    fake_llm_config = types.ModuleType("deeptutor.services.llm.config")
+    fake_llm_package = _package("axonai.services.llm")
+    fake_llm_config = types.ModuleType("axonai.services.llm.config")
     fake_llm_config.get_llm_config = lambda: None
     fake_llm_package.config = fake_llm_config
-    monkeypatch.setitem(sys.modules, "deeptutor.services.llm", fake_llm_package)
-    monkeypatch.setitem(sys.modules, "deeptutor.services.llm.config", fake_llm_config)
+    monkeypatch.setitem(sys.modules, "axonai.services.llm", fake_llm_package)
+    monkeypatch.setitem(sys.modules, "axonai.services.llm.config", fake_llm_config)
 
-    fake_settings_package = _package("deeptutor.services.settings")
-    fake_interface_settings = types.ModuleType("deeptutor.services.settings.interface_settings")
+    fake_settings_package = _package("axonai.services.settings")
+    fake_interface_settings = types.ModuleType("axonai.services.settings.interface_settings")
     fake_interface_settings.get_ui_language = lambda default="en": default
     # The router asks for the *response* language now that reader-facing output
     # no longer follows the interface locale; the stand-in module has to offer
     # both readers the real one does.
     fake_interface_settings.get_response_language = lambda default="en": default
     fake_settings_package.interface_settings = fake_interface_settings
-    monkeypatch.setitem(sys.modules, "deeptutor.services.settings", fake_settings_package)
+    monkeypatch.setitem(sys.modules, "axonai.services.settings", fake_settings_package)
     monkeypatch.setitem(
         sys.modules,
-        "deeptutor.services.settings.interface_settings",
+        "axonai.services.settings.interface_settings",
         fake_interface_settings,
     )
 
-    fake_tools = _package("deeptutor.tools")
-    fake_tools_question = types.ModuleType("deeptutor.tools.question")
+    fake_tools = _package("axonai.tools")
+    fake_tools_question = types.ModuleType("axonai.tools.question")
 
     async def _default_mimic_exam_questions(*_args, **_kwargs):
         return {"success": True}
 
     fake_tools_question.mimic_exam_questions = _default_mimic_exam_questions
     fake_tools.question = fake_tools_question
-    monkeypatch.setitem(sys.modules, "deeptutor.tools", fake_tools)
-    monkeypatch.setitem(sys.modules, "deeptutor.tools.question", fake_tools_question)
+    monkeypatch.setitem(sys.modules, "axonai.tools", fake_tools)
+    monkeypatch.setitem(sys.modules, "axonai.tools.question", fake_tools_question)
 
-    return importlib.import_module("deeptutor.api.routers.question")
+    return importlib.import_module("axonai.api.routers.question")
 
 
 def _build_app(router_module) -> FastAPI:

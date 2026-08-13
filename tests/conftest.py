@@ -9,9 +9,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from deeptutor.core.capability_protocol import BaseCapability, CapabilityManifest
-from deeptutor.core.context import Attachment, UnifiedContext
-from deeptutor.core.stream_bus import StreamBus
+from axonai.core.capability_protocol import BaseCapability, CapabilityManifest
+from axonai.core.context import Attachment, UnifiedContext
+from axonai.core.stream_bus import StreamBus
 
 # ---------------------------------------------------------------------------
 # Multi-user legacy migration guard
@@ -28,8 +28,8 @@ def _tree_snapshot(root: Path) -> frozenset[str]:
 #: guard below always watches the developer's real tree, whatever a test does.
 _REAL_OWNER_SECRET_TREES: tuple[Path, ...] = ()
 try:  # pragma: no cover - import-time wiring
-    from deeptutor.multi_user.paths import ADMIN_WORKSPACE_ROOT as _REAL_ADMIN_ROOT
-    from deeptutor.multi_user.paths import SYSTEM_ROOT as _REAL_SYSTEM_ROOT
+    from axonai.multi_user.paths import ADMIN_WORKSPACE_ROOT as _REAL_ADMIN_ROOT
+    from axonai.multi_user.paths import SYSTEM_ROOT as _REAL_SYSTEM_ROOT
 
     _REAL_OWNER_SECRET_TREES = (
         _REAL_SYSTEM_ROOT / "user-secrets",
@@ -80,10 +80,10 @@ def _guard_legacy_multi_user_migration(monkeypatch):
     legacy root at a path that cannot exist and reset the once-flag;
     migration tests opt back in by patching the constants themselves.
     """
-    from deeptutor.multi_user import paths
+    from axonai.multi_user import paths
 
     monkeypatch.setattr(
-        paths, "LEGACY_MULTI_USER_ROOT", Path("/nonexistent/deeptutor-legacy-multi-user")
+        paths, "LEGACY_MULTI_USER_ROOT", Path("/nonexistent/axonai-legacy-multi-user")
     )
     monkeypatch.setattr(paths, "_legacy_migration_done", False)
     yield
@@ -149,7 +149,7 @@ def tmp_db_path(tmp_path: Path) -> Path:
 @pytest.fixture
 def sqlite_store(tmp_db_path: Path):
     """SQLiteSessionStore backed by a temp file."""
-    from deeptutor.services.session.sqlite_store import SQLiteSessionStore
+    from axonai.services.session.sqlite_store import SQLiteSessionStore
 
     return SQLiteSessionStore(db_path=tmp_db_path)
 

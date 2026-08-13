@@ -9,8 +9,8 @@
 data/
 /multi-user/
 run_code_workspace/
-deeptutor/agents/question/reference_papers/
-deeptutor/services/rag/eg_only_for_analysis/
+axonai/agents/question/reference_papers/
+axonai/services/rag/eg_only_for_analysis/
 /docs/
 /site/
 .claude
@@ -76,7 +76,7 @@ node_modules/
 # Next.js build output
 .next/
 web/.next/
-web/.next-deeptutor/
+web/.next-axonai/
 out/
 web/out/
 .vercel/
@@ -225,7 +225,7 @@ $RECYCLE.BIN/
 *.swo
 
 # Local scripts
-启动 DeepTutor.bat
+启动 AxonAI.bat
 
 # ============================================
 # Testing and Coverage

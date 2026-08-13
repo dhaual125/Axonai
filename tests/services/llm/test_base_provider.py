@@ -2,9 +2,9 @@
 
 import asyncio
 
-from deeptutor.services.llm.config import LLMConfig
-from deeptutor.services.llm.exceptions import LLMRateLimitError
-from deeptutor.services.llm.providers.base_provider import BaseLLMProvider
+from axonai.services.llm.config import LLMConfig
+from axonai.services.llm.exceptions import LLMRateLimitError
+from axonai.services.llm.providers.base_provider import BaseLLMProvider
 
 
 class DummyProvider(BaseLLMProvider):

@@ -1,4 +1,4 @@
-from deeptutor.services import llm
+from axonai.services import llm
 
 
 def test_llm_module_exports_cache_helpers():

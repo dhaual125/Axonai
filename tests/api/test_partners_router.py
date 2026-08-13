@@ -23,7 +23,7 @@ pytestmark = pytest.mark.skipif(
 
 @pytest.fixture
 def isolated_root(tmp_path, monkeypatch) -> Path:
-    from deeptutor.multi_user import paths
+    from axonai.multi_user import paths
 
     project_root = tmp_path
     admin_root = (project_root / "data").resolve()
@@ -38,8 +38,8 @@ def isolated_root(tmp_path, monkeypatch) -> Path:
 
 @pytest.fixture
 def client(isolated_root, monkeypatch) -> TestClient:
-    import deeptutor.api.routers.partners as partners_router_mod
-    from deeptutor.services.partners.manager import PartnerManager
+    import axonai.api.routers.partners as partners_router_mod
+    from axonai.services.partners.manager import PartnerManager
 
     # Fresh manager per test so the module-level singleton can't leak
     # tmp-path state across tests.
@@ -355,7 +355,7 @@ class TestChatAttachments:
             res = client.post("/api/v1/partners/ada/chat", json={"content": "hello"})
 
         assert res.status_code == 409
-        from deeptutor.core.i18n import t
+        from axonai.core.i18n import t
 
         assert res.json()["detail"] == t("api.partner_stopped_start_required")
 
@@ -368,7 +368,7 @@ class TestChatAttachments:
         assert data["auto_start"] is False
 
     def test_materialize_partner_attachment_writes_partner_media(self, isolated_root):
-        from deeptutor.api.routers.partners import (
+        from axonai.api.routers.partners import (
             ChatAttachmentRequest,
             _materialize_partner_attachments,
         )

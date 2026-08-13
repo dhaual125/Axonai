@@ -20,21 +20,21 @@ from pathlib import Path
 import httpx
 import pytest
 
-from deeptutor.services.rag.factory import get_pipeline, normalize_provider_name
-from deeptutor.services.rag.pipelines.ima.client import (
+from axonai.services.rag.factory import get_pipeline, normalize_provider_name
+from axonai.services.rag.pipelines.ima.client import (
     API_BASE_URL,
     ImaAPIError,
     ImaAuthError,
     ImaClient,
     ImaRateLimitError,
 )
-from deeptutor.services.rag.pipelines.ima.config import (
+from axonai.services.rag.pipelines.ima.config import (
     ImaConfig,
     ImaNotConfiguredError,
     config_from_entry,
 )
-from deeptutor.services.rag.pipelines.ima.pipeline import ImaPipeline
-from deeptutor.services.rag.pipelines.ima.probe import probe_knowledge_base
+from axonai.services.rag.pipelines.ima.pipeline import ImaPipeline
+from axonai.services.rag.pipelines.ima.probe import probe_knowledge_base
 
 CONFIG = ImaConfig(client_id="cid", api_key="key", knowledge_base_id="kb-1")
 

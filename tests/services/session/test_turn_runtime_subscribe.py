@@ -4,9 +4,9 @@ import asyncio
 
 import pytest
 
-from deeptutor.core.stream import StreamEvent, StreamEventType
-from deeptutor.services.session.sqlite_store import SQLiteSessionStore
-from deeptutor.services.session.turn_runtime import (
+from axonai.core.stream import StreamEvent, StreamEventType
+from axonai.services.session.sqlite_store import SQLiteSessionStore
+from axonai.services.session.turn_runtime import (
     TurnRuntimeManager,
     _resolve_turn_outcome,
     _TurnExecution,

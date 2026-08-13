@@ -7,14 +7,14 @@ from typing import Any
 
 import pytest
 
-from deeptutor.agents.chat.agent_loop import InlineThinkFilter
-from deeptutor.agents.chat.agentic_pipeline import AgenticChatPipeline
-from deeptutor.capabilities.explore_context import explorer as explorer_mod
-from deeptutor.capabilities.mastery import MASTERY_TOOL_NAMES
-from deeptutor.core.context import Attachment, UnifiedContext
-from deeptutor.core.stream import StreamEvent, StreamEventType
-from deeptutor.core.stream_bus import StreamBus
-from deeptutor.core.tool_protocol import ToolResult
+from axonai.agents.chat.agent_loop import InlineThinkFilter
+from axonai.agents.chat.agentic_pipeline import AgenticChatPipeline
+from axonai.capabilities.explore_context import explorer as explorer_mod
+from axonai.capabilities.mastery import MASTERY_TOOL_NAMES
+from axonai.core.context import Attachment, UnifiedContext
+from axonai.core.stream import StreamEvent, StreamEventType
+from axonai.core.stream_bus import StreamBus
+from axonai.core.tool_protocol import ToolResult
 
 
 async def _collect_bus_events(bus: StreamBus) -> tuple[list[StreamEvent], asyncio.Task[Any]]:
@@ -153,7 +153,7 @@ class _Registry:
 @pytest.fixture(autouse=True)
 def _fake_llm_config(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "deeptutor.agents.chat.agentic_pipeline.get_llm_config",
+        "axonai.agents.chat.agentic_pipeline.get_llm_config",
         lambda: SimpleNamespace(
             binding="openai",
             model="gpt-test",
@@ -1257,11 +1257,11 @@ def test_compose_enabled_tools_injects_rag_when_kb_selected(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(
-        "deeptutor.services.memory.get_memory_store",
+        "axonai.services.memory.get_memory_store",
         lambda: SimpleNamespace(read_raw=lambda *_args, **_kwargs: ""),
     )
     monkeypatch.setattr(
-        "deeptutor.services.notebook.get_notebook_manager",
+        "axonai.services.notebook.get_notebook_manager",
         lambda: SimpleNamespace(list_notebooks=lambda: []),
     )
     pipeline = AgenticChatPipeline.__new__(AgenticChatPipeline)
@@ -1283,11 +1283,11 @@ def test_compose_enabled_tools_mounts_mastery_plugin_only_in_mastery_mode(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(
-        "deeptutor.services.memory.get_memory_store",
+        "axonai.services.memory.get_memory_store",
         lambda: SimpleNamespace(read_raw=lambda *_args, **_kwargs: ""),
     )
     monkeypatch.setattr(
-        "deeptutor.services.notebook.get_notebook_manager",
+        "axonai.services.notebook.get_notebook_manager",
         lambda: SimpleNamespace(list_notebooks=lambda: []),
     )
     pipeline = AgenticChatPipeline.__new__(AgenticChatPipeline)

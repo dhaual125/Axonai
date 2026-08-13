@@ -1,4 +1,4 @@
-"""CLI smoke tests for the standalone ``deeptutor-cli`` package."""
+"""CLI smoke tests for the standalone ``axonai-cli`` package."""
 
 from __future__ import annotations
 
@@ -8,9 +8,9 @@ from typing import Any
 import pytest
 from typer.testing import CliRunner
 
-from deeptutor.app import DeepTutorApp, TurnRequest
-from deeptutor.runtime.bootstrap.builtin_capabilities import BUILTIN_CAPABILITY_CLASSES
-from deeptutor_cli.main import app
+from axonai.app import AxonAIApp, TurnRequest
+from axonai.runtime.bootstrap.builtin_capabilities import BUILTIN_CAPABILITY_CLASSES
+from axonai_cli.main import app
 
 runner = CliRunner()
 
@@ -29,8 +29,8 @@ def _install_fake_runtime(monkeypatch, captured_requests: list[TurnRequest]) -> 
         yield {"type": "result", "metadata": {"response": "response body"}}
         yield {"type": "done"}
 
-    monkeypatch.setattr("deeptutor.app.facade.DeepTutorApp.start_turn", _start_turn)
-    monkeypatch.setattr("deeptutor.app.facade.DeepTutorApp.stream_turn", _stream_turn)
+    monkeypatch.setattr("axonai.app.facade.AxonAIApp.start_turn", _start_turn)
+    monkeypatch.setattr("axonai.app.facade.AxonAIApp.stream_turn", _stream_turn)
 
 
 def test_run_command_json_mode(monkeypatch) -> None:
@@ -75,7 +75,7 @@ def test_run_command_json_mode(monkeypatch) -> None:
 
 
 def test_builtin_capability_aliases_resolve_to_canonical_names() -> None:
-    runtime = DeepTutorApp()
+    runtime = AxonAIApp()
 
     assert runtime.resolve_capability("solve") == "deep_solve"
     assert runtime.resolve_capability("quiz") == "deep_question"
@@ -184,7 +184,7 @@ def test_chat_repl_survives_invalid_utf8_input(monkeypatch) -> None:
             raise value
         return value
 
-    monkeypatch.setattr("deeptutor_cli.chat._read_repl_input", _read_input)
+    monkeypatch.setattr("axonai_cli.chat._read_repl_input", _read_input)
 
     result = runner.invoke(app, ["chat"])
 
@@ -214,7 +214,7 @@ def test_session_list_command_uses_shared_store(monkeypatch) -> None:
             }
         ]
 
-    monkeypatch.setattr("deeptutor.app.facade.DeepTutorApp.list_sessions", _list_sessions)
+    monkeypatch.setattr("axonai.app.facade.AxonAIApp.list_sessions", _list_sessions)
 
     result = runner.invoke(app, ["session", "list"])
 
@@ -229,7 +229,7 @@ def test_start_command_delegates_to_runtime_launcher(monkeypatch) -> None:
     def _fake_start(home=None, *, dev=False):  # noqa: ANN001
         calls.append((home, dev))
 
-    monkeypatch.setattr("deeptutor.runtime.launcher.start", _fake_start)
+    monkeypatch.setattr("axonai.runtime.launcher.start", _fake_start)
 
     result = runner.invoke(app, ["start"])
 

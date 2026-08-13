@@ -7,14 +7,14 @@ from typing import Any
 import httpx
 import pytest
 
-from deeptutor.services.codex_auth.catalog import CodexModelCatalog, parse_models_response
-from deeptutor.services.codex_auth.constants import (
+from axonai.services.codex_auth.catalog import CodexModelCatalog, parse_models_response
+from axonai.services.codex_auth.constants import (
     CODEX_CLIENT_VERSION,
     CODEX_MAX_CATALOG_BYTES,
     CODEX_MAX_MODELS,
 )
-from deeptutor.services.codex_auth.contracts import CodexAuthError, CodexCredentials
-from deeptutor.services.codex_auth.storage import CodexCredentialStore
+from axonai.services.codex_auth.contracts import CodexAuthError, CodexCredentials
+from axonai.services.codex_auth.storage import CodexCredentialStore
 
 FIXTURE_PATH = Path(__file__).parent / "fixtures" / "models-response.json"
 

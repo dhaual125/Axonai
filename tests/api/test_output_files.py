@@ -9,17 +9,17 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
 
-from deeptutor.services.auth import TokenPayload
-from deeptutor.services.path_service import PathService
+from axonai.services.auth import TokenPayload
+from axonai.services.path_service import PathService
 
 OutputAppFactory = Callable[[dict[str, TokenPayload | None], bool], tuple[TestClient, Path, Path]]
 
 
 @pytest.fixture
 def output_app(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> OutputAppFactory:
-    from deeptutor.api.routers import auth as auth_router
-    from deeptutor.api.routers import outputs
-    from deeptutor.multi_user import paths as multi_user_paths
+    from axonai.api.routers import auth as auth_router
+    from axonai.api.routers import outputs
+    from axonai.multi_user import paths as multi_user_paths
 
     admin_root = tmp_path / "data"
     users_root = admin_root / "users"

@@ -17,11 +17,11 @@ import re
 
 import pytest
 
-from deeptutor.multi_user.context import reset_current_user, set_current_user
-from deeptutor.multi_user.models import CurrentUser, UserScope
-from deeptutor.services.session.pocketbase_store import PocketBaseSessionStore
-from deeptutor.services.session.sqlite_store import SQLiteSessionStore
-from deeptutor.services.session.turn_runtime import TurnRuntimeManager, _TurnExecution
+from axonai.multi_user.context import reset_current_user, set_current_user
+from axonai.multi_user.models import CurrentUser, UserScope
+from axonai.services.session.pocketbase_store import PocketBaseSessionStore
+from axonai.services.session.sqlite_store import SQLiteSessionStore
+from axonai.services.session.turn_runtime import TurnRuntimeManager, _TurnExecution
 
 pytestmark = pytest.mark.asyncio
 
@@ -80,7 +80,7 @@ class _FakeClient:
 def fake_pb(monkeypatch):
     client = _FakeClient()
     monkeypatch.setattr(
-        "deeptutor.services.pocketbase_client.get_pb_client", lambda: client, raising=True
+        "axonai.services.pocketbase_client.get_pb_client", lambda: client, raising=True
     )
     return client
 
@@ -135,7 +135,7 @@ def stub_workspace(monkeypatch, tmp_path):
             return tmp_path / "workspace" / feature / task_id
 
     monkeypatch.setattr(
-        "deeptutor.services.session.turn_runtime.get_path_service",
+        "axonai.services.session.turn_runtime.get_path_service",
         lambda: _StubPathService(),
     )
     return tmp_path / "workspace"

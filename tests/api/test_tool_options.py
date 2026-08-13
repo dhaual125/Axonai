@@ -12,10 +12,10 @@ from typing import Any
 
 import pytest
 
-from deeptutor.api.utils import tool_options as tool_options_mod
-from deeptutor.core.tool_protocol import BaseTool, ToolDefinition, ToolResult
-from deeptutor.runtime.registry import tool_registry as tool_registry_mod
-from deeptutor.services import mcp as mcp_mod
+from axonai.api.utils import tool_options as tool_options_mod
+from axonai.core.tool_protocol import BaseTool, ToolDefinition, ToolResult
+from axonai.runtime.registry import tool_registry as tool_registry_mod
+from axonai.services import mcp as mcp_mod
 
 
 class _FakeTool(BaseTool):

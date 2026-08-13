@@ -1,13 +1,13 @@
 # ============================================
-# DeepTutor Multi-Stage Dockerfile
+# AxonAI Multi-Stage Dockerfile
 # ============================================
-# This Dockerfile builds a production-ready image for DeepTutor
+# This Dockerfile builds a production-ready image for AxonAI
 # containing both the FastAPI backend and Next.js frontend
 #
 # Build/run:
-#   docker build -t deeptutor:local .
+#   docker build -t axonai:local .
 #   docker run -p 127.0.0.1:3782:3782 -p 127.0.0.1:8001:8001 \
-#     -v deeptutor-data:/app/data deeptutor:local
+#     -v axonai-data:/app/data axonai:local
 #
 # Prerequisites:
 #   1. Runtime settings are created under data/user/settings on first start
@@ -37,13 +37,13 @@ COPY web/ ./
 
 # Provide the single source of truth for the app version so next.config.js
 # can read it during ``npm run build`` and inline it into the bundle.
-COPY deeptutor/__version__.py /app/deeptutor/__version__.py
+COPY axonai/__version__.py /app/axonai/__version__.py
 
 # Create .env.local with the single env var the build needs (the app version,
 # exposed to the browser via next.config.js). URL knowledge is no longer baked
 # into the bundle: `apiUrl`/`wsUrl` in web/lib/api.ts are pass-throughs and
 # the actual backend host is read at request time by web/proxy.ts from
-# DEEPTUTOR_API_BASE_URL (exported by the entrypoint on every start).
+# AXONAI_API_BASE_URL (exported by the entrypoint on every start).
 RUN printf 'NEXT_PUBLIC_APP_VERSION=\n' > .env.local
 
 # Build Next.js for production with standalone output
@@ -104,8 +104,8 @@ RUN pip install --upgrade pip && \
 FROM python:3.11-slim AS production
 
 # Labels
-LABEL maintainer="DeepTutor Team" \
-      description="DeepTutor: AI-Powered Personalized Learning Assistant"
+LABEL maintainer="AxonAI Team" \
+      description="AxonAI: AI-Powered Personalized Learning Assistant"
 
 # Set environment variables
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -114,15 +114,15 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     MALLOC_ARENA_MAX=2 \
     MALLOC_TRIM_THRESHOLD_=131072 \
     NODE_ENV=production \
-    DEEPTUTOR_IGNORE_PROCESS_ENV_OVERRIDES=1
+    AXONAI_IGNORE_PROCESS_ENV_OVERRIDES=1
 
 # Code-execution sandbox: the restricted-subprocess backend (which the office
 # skills — docx/pdf/pptx/xlsx — rely on for `exec` / `code_execution`) is
 # enabled by default via the `sandbox_allow_subprocess` runtime setting
-# (system.json, default on), exported to DEEPTUTOR_SANDBOX_ALLOW_SUBPROCESS at
+# (system.json, default on), exported to AXONAI_SANDBOX_ALLOW_SUBPROCESS at
 # startup. No hardcoded ENV here — that would override the setting and block
 # disabling it. docker-compose still routes exec to the hardened runner sidecar
-# (DEEPTUTOR_SANDBOX_RUNNER_URL), which build_backend() prefers.
+# (AXONAI_SANDBOX_RUNNER_URL), which build_backend() prefers.
 
 WORKDIR /app
 
@@ -164,8 +164,8 @@ COPY --from=frontend-builder /app/web/.next/static/ ./web/.next/static/
 COPY --from=frontend-builder /app/web/public/ ./web/public/
 
 # Copy application source code
-COPY deeptutor/ ./deeptutor/
-COPY deeptutor_cli/ ./deeptutor_cli/
+COPY axonai/ ./axonai/
+COPY axonai_cli/ ./axonai_cli/
 COPY scripts/ ./scripts/
 COPY pyproject.toml ./
 COPY requirements/ ./requirements/
@@ -191,13 +191,13 @@ RUN mkdir -p \
 # Bake a non-root user (UID 1000) for the supervisord programs. supervisord
 # itself runs as PID 1's UID — root under rootful Docker/Podman, or UID 1000
 # under rootless podman + `userns_mode: keep-id` (where PID 1 is the host
-# user). Each child (backend/frontend) is dropped to this `deeptutor` user via
-# the per-program `user=deeptutor` directive, so the app processes stay
+# user). Each child (backend/frontend) is dropped to this `axonai` user via
+# the per-program `user=axonai` directive, so the app processes stay
 # non-root in either runtime. UID 1000 also matches the host user under
 # keep-id with a bind mount on ./data.
-RUN groupadd --system --gid 1000 deeptutor \
-    && useradd --system --uid 1000 --gid 1000 --no-create-home --shell /usr/sbin/nologin deeptutor \
-    && chown -R deeptutor:deeptutor /app/data /app/web/.next
+RUN groupadd --system --gid 1000 axonai \
+    && useradd --system --uid 1000 --gid 1000 --no-create-home --shell /usr/sbin/nologin axonai \
+    && chown -R axonai:axonai /app/data /app/web/.next
 
 # supervisord config is split into two files so the production and development
 # images share one daemon-level [supervisord] section instead of duplicating it:
@@ -229,13 +229,13 @@ EOF
 RUN sed -i 's/\r$//' /etc/supervisor/supervisord.conf
 
 # Program definitions (production). Each child drops to the unprivileged
-# deeptutor user (UID 1000) via per-program `user=deeptutor`; see the note on
+# axonai user (UID 1000) via per-program `user=axonai`; see the note on
 # the user= design above the daemon config.
 RUN cat > /etc/supervisor/conf.d/programs.conf <<'EOF'
 [program:backend]
 command=/bin/bash /app/start-backend.sh
 directory=/app
-user=deeptutor
+user=axonai
 autostart=true
 autorestart=true
 stdout_logfile=/dev/fd/1
@@ -247,7 +247,7 @@ environment=PYTHONPATH="/app",PYTHONUNBUFFERED="1"
 [program:frontend]
 command=/bin/bash /app/start-frontend.sh
 directory=/app/web
-user=deeptutor
+user=axonai
 autostart=true
 autorestart=true
 startsecs=5
@@ -287,9 +287,9 @@ echo "[Backend]  🚀 Starting FastAPI backend on ${BACKEND_HOST}:${BACKEND_PORT
 # uvicorn's default, so both ends raced to close the same socket and the loser's
 # request died with ECONNRESET (a 500 in the UI). Stay well above the proxy's
 # reaper so the client is the only side retiring idle connections.
-WS_MAX_SIZE=$(python -c "from deeptutor.services.config import get_ws_max_size; print(get_ws_max_size())" 2>/dev/null || echo 16777216)
-KEEP_ALIVE=$(python -c "from deeptutor.services.config import HTTP_KEEP_ALIVE_TIMEOUT; print(HTTP_KEEP_ALIVE_TIMEOUT)" 2>/dev/null || echo 300)
-exec python -m uvicorn deeptutor.api.main:app --host ${BACKEND_HOST} --port ${BACKEND_PORT} --no-access-log --ws-max-size ${WS_MAX_SIZE} --timeout-keep-alive ${KEEP_ALIVE}
+WS_MAX_SIZE=$(python -c "from axonai.services.config import get_ws_max_size; print(get_ws_max_size())" 2>/dev/null || echo 16777216)
+KEEP_ALIVE=$(python -c "from axonai.services.config import HTTP_KEEP_ALIVE_TIMEOUT; print(HTTP_KEEP_ALIVE_TIMEOUT)" 2>/dev/null || echo 300)
+exec python -m uvicorn axonai.api.main:app --host ${BACKEND_HOST} --port ${BACKEND_PORT} --no-access-log --ws-max-size ${WS_MAX_SIZE} --timeout-keep-alive ${KEEP_ALIVE}
 EOF
 
 RUN sed -i 's/\r$//' /app/start-backend.sh && chmod +x /app/start-backend.sh
@@ -297,7 +297,7 @@ RUN sed -i 's/\r$//' /app/start-backend.sh && chmod +x /app/start-backend.sh
 # Create frontend startup script
 # This script starts the Next.js standalone server. URL knowledge is no
 # longer baked into the bundle: web/proxy.ts rewrites /api/* and /ws/* to
-# the configured backend at request time, reading DEEPTUTOR_API_BASE_URL
+# the configured backend at request time, reading AXONAI_API_BASE_URL
 # (exported by the entrypoint from data/user/settings/system.json).
 RUN cat > /app/start-frontend.sh <<'EOF'
 #!/bin/bash
@@ -320,10 +320,10 @@ RUN cat > /app/entrypoint.sh <<'EOF'
 set -e
 
 echo "============================================"
-echo "🚀 Starting DeepTutor"
+echo "🚀 Starting AxonAI"
 echo "============================================"
 
-export DEEPTUTOR_IGNORE_PROCESS_ENV_OVERRIDES=1
+export AXONAI_IGNORE_PROCESS_ENV_OVERRIDES=1
 
 # Docker is JSON-driven. Ignore runtime env names even if the host or a stale
 # Compose environment provides them; the entrypoint re-exports values from
@@ -348,8 +348,8 @@ for key in \
     POCKETBASE_EXTERNAL_URL \
     POCKETBASE_ADMIN_EMAIL \
     POCKETBASE_ADMIN_PASSWORD \
-    DEEPTUTOR_API_BASE_URL \
-    DEEPTUTOR_AUTH_ENABLED; do
+    AXONAI_API_BASE_URL \
+    AXONAI_AUTH_ENABLED; do
     unset "$key"
 done
 
@@ -358,18 +358,18 @@ echo "📁 Checking data directories..."
 echo "   Ensuring runtime settings and workspace layout..."
 python -c "
 from pathlib import Path
-from deeptutor.services.setup import init_user_directories
+from axonai.services.setup import init_user_directories
 init_user_directories(Path('/app'))
 " 2>/dev/null || echo "   ⚠️ Directory initialization skipped (will be created on first use)"
 
-# Idempotent: re-chown /app/data so the unprivileged `deeptutor` user (UID 1000)
+# Idempotent: re-chown /app/data so the unprivileged `axonai` user (UID 1000)
 # owns it. Cheap on no-op; the only first-start cost is one stat per file.
-chown -R deeptutor:deeptutor /app/data 2>/dev/null || true
+chown -R axonai:axonai /app/data 2>/dev/null || true
 
 echo "⚙️  Loading runtime JSON settings..."
 eval "$(python - <<'PY'
 import shlex
-from deeptutor.services.config import export_runtime_settings_to_env
+from axonai.services.config import export_runtime_settings_to_env
 
 for key, value in export_runtime_settings_to_env(overwrite=True).items():
     print(f"export {key}={shlex.quote(str(value))}")
@@ -379,14 +379,14 @@ PY
 export BACKEND_PORT=${BACKEND_PORT:-8001}
 export FRONTEND_PORT=${FRONTEND_PORT:-3782}
 
-# DEEPTUTOR_API_BASE_URL and DEEPTUTOR_AUTH_ENABLED are exported by the
+# AXONAI_API_BASE_URL and AXONAI_AUTH_ENABLED are exported by the
 # export_runtime_settings_to_env eval above (see render_environment in
-# deeptutor/services/config/runtime_settings.py). web/proxy.ts reads them at
+# axonai/services/config/runtime_settings.py). web/proxy.ts reads them at
 # request time to rewrite /api/* and /ws/* to the backend and to gate the login
 # redirect. Keeping them in the single JSON-backed exporter means the Docker and
-# `deeptutor start` paths stay in sync.
-echo "📌 API Base URL (proxy): ${DEEPTUTOR_API_BASE_URL:-http://localhost:${BACKEND_PORT}}"
-echo "📌 Auth enabled: ${DEEPTUTOR_AUTH_ENABLED:-false}"
+# `axonai start` paths stay in sync.
+echo "📌 API Base URL (proxy): ${AXONAI_API_BASE_URL:-http://localhost:${BACKEND_PORT}}"
+echo "📌 Auth enabled: ${AXONAI_AUTH_ENABLED:-false}"
 
 echo "📌 Backend Port: ${BACKEND_PORT}"
 echo "📌 Frontend Port: ${FRONTEND_PORT}"
@@ -403,7 +403,7 @@ echo "============================================"
 
 # Hand off to supervisord as PID 1. The daemon-level config deliberately omits
 # `user=` so supervisord inherits PID 1's UID and stays portable across rootful
-# and rootless-keep-id runtimes; children drop to the deeptutor user via
+# and rootless-keep-id runtimes; children drop to the axonai user via
 # per-program `user=`. Full rationale lives next to the [supervisord] section
 # in the build step that writes /etc/supervisor/supervisord.conf.
 exec /usr/bin/supervisord -c /etc/supervisor/supervisord.conf
@@ -449,11 +449,11 @@ COPY --from=frontend-builder /app/web/node_modules ./web/node_modules
 COPY --from=frontend-builder /app/web/package.json ./web/package.json
 COPY --from=frontend-builder /app/web/next.config.js ./web/next.config.js
 
-# `next dev` runs as the unprivileged deeptutor user (via `user=deeptutor` in
+# `next dev` runs as the unprivileged axonai user (via `user=axonai` in
 # the supervisord config) and must create/write its build cache under
 # /app/web/.next, so give that user ownership of the web dir and the cache.
 RUN mkdir -p /app/web/.next \
-    && chown deeptutor:deeptutor /app/web /app/web/.next
+    && chown axonai:axonai /app/web /app/web/.next
 
 # Install development tools
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -472,9 +472,9 @@ RUN pip install --no-cache-dir \
 # the production stage is reused as-is.
 RUN cat > /etc/supervisor/conf.d/programs.conf <<'EOF'
 [program:backend]
-command=/bin/bash -c "exec python -m uvicorn deeptutor.api.main:app --host 0.0.0.0 --port ${BACKEND_PORT:-8001} --reload --no-access-log --ws-max-size $(python -c 'from deeptutor.services.config import get_ws_max_size; print(get_ws_max_size())' 2>/dev/null || echo 16777216) --timeout-keep-alive $(python -c 'from deeptutor.services.config import HTTP_KEEP_ALIVE_TIMEOUT; print(HTTP_KEEP_ALIVE_TIMEOUT)' 2>/dev/null || echo 300)"
+command=/bin/bash -c "exec python -m uvicorn axonai.api.main:app --host 0.0.0.0 --port ${BACKEND_PORT:-8001} --reload --no-access-log --ws-max-size $(python -c 'from axonai.services.config import get_ws_max_size; print(get_ws_max_size())' 2>/dev/null || echo 16777216) --timeout-keep-alive $(python -c 'from axonai.services.config import HTTP_KEEP_ALIVE_TIMEOUT; print(HTTP_KEEP_ALIVE_TIMEOUT)' 2>/dev/null || echo 300)"
 directory=/app
-user=deeptutor
+user=axonai
 autostart=true
 autorestart=true
 stdout_logfile=/dev/fd/1
@@ -486,7 +486,7 @@ environment=PYTHONPATH="/app",PYTHONUNBUFFERED="1"
 [program:frontend]
 command=/bin/bash -c "cd /app/web && node scripts/dev.mjs -H 0.0.0.0 -p ${FRONTEND_PORT:-3782}"
 directory=/app/web
-user=deeptutor
+user=axonai
 autostart=true
 autorestart=true
 startsecs=5

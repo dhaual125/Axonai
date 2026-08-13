@@ -5,8 +5,8 @@ from typing import Any
 import pytest
 import pytest_asyncio
 
-from deeptutor.services.llm import provider_factory
-from deeptutor.services.llm.config import LLMConfig
+from axonai.services.llm import provider_factory
+from axonai.services.llm.config import LLMConfig
 
 
 class _FakeProvider:

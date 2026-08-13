@@ -6,9 +6,9 @@ from typing import Any
 
 import pytest
 
-from deeptutor.core.agentic.labeled_step import run_labeled_step
-from deeptutor.core.stream import StreamEventType
-from deeptutor.core.stream_bus import StreamBus
+from axonai.core.agentic.labeled_step import run_labeled_step
+from axonai.core.stream import StreamEventType
+from axonai.core.stream_bus import StreamBus
 
 
 def _chunk(content: str | None = None) -> SimpleNamespace:

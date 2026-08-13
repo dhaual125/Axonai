@@ -4,8 +4,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from deeptutor.api.routers import system as system_router
-from deeptutor.runtime.memory_probe import MemorySnapshot, ProcessMemory
+from axonai.api.routers import system as system_router
+from axonai.runtime.memory_probe import MemorySnapshot, ProcessMemory
 
 
 def _snapshot(*processes: ProcessMemory, **overrides: object) -> MemorySnapshot:

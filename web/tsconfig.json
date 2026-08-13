@@ -23,8 +23,8 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    ".next-deeptutor/types/**/*.ts",
-    ".next-deeptutor/dev/types/**/*.ts"
+    ".next-axonai/types/**/*.ts",
+    ".next-axonai/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }

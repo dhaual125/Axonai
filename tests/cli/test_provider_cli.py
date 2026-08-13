@@ -3,12 +3,12 @@ import unittest
 
 from typer.testing import CliRunner
 
-from deeptutor_cli import provider_cmd
-from deeptutor_cli.main import app
+from axonai_cli import provider_cmd
+from axonai_cli.main import app
 
 ROOT = Path(__file__).resolve().parents[2]
-PROVIDER_CMD = (ROOT / "deeptutor_cli" / "provider_cmd.py").read_text(encoding="utf-8")
-CLI_README = (ROOT / "deeptutor_cli" / "README.md").read_text(encoding="utf-8")
+PROVIDER_CMD = (ROOT / "axonai_cli" / "provider_cmd.py").read_text(encoding="utf-8")
+CLI_README = (ROOT / "axonai_cli" / "README.md").read_text(encoding="utf-8")
 ROOT_README = (ROOT / "README.md").read_text(encoding="utf-8")
 
 
@@ -30,7 +30,7 @@ class ProviderCliDocsContractTest(unittest.TestCase):
             ROOT_README,
         )
         self.assertIn(
-            "deeptutor provider login github-copilot    # 校验现有 GitHub Copilot 认证是否可用",
+            "axonai provider login github-copilot    # 校验现有 GitHub Copilot 认证是否可用",
             CLI_README,
         )
         self.assertNotIn("OAuth login (`openai-codex`, `github-copilot`)", ROOT_README)

@@ -9,9 +9,9 @@ an exclusive knowledge capability must suppress everything it does not own.
 
 from __future__ import annotations
 
-from deeptutor.runtime.providers.allowlist import Allowlist
-from deeptutor.runtime.providers.authorize import authorize_mcp_tools
-from deeptutor.runtime.providers.scope import ToolScope
+from axonai.runtime.providers.allowlist import Allowlist
+from axonai.runtime.providers.authorize import authorize_mcp_tools
+from axonai.runtime.providers.scope import ToolScope
 
 ADMIN_GRANT = Allowlist.unrestricted()
 GRANTED = Allowlist.of(["mcp_gh_search"])

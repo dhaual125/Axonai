@@ -76,12 +76,12 @@ process.env.NEXT_PUBLIC_API_BASE = NEXT_PUBLIC_API_BASE;
 process.env.NEXT_PUBLIC_AUTH_ENABLED = NEXT_PUBLIC_AUTH_ENABLED;
 
 // Resolve the build-time application version from the single source of
-// truth at ``deeptutor/__version__.py``. The Python file is parsed with a
+// truth at ``axonai/__version__.py``. The Python file is parsed with a
 // small regex so the JS build does not need to execute Python.
 const APP_VERSION = (() => {
   try {
     const text = fs.readFileSync(
-      path.resolve(__dirname, "..", "deeptutor", "__version__.py"),
+      path.resolve(__dirname, "..", "axonai", "__version__.py"),
       "utf8",
     );
     const match = text.match(/__version__\s*=\s*["']([^"']+)["']/);
@@ -91,11 +91,11 @@ const APP_VERSION = (() => {
 })();
 
 const nextConfig = {
-  // Keep the production build used by `deeptutor start` separate from the
-  // `.next` development cache used by the explicit `deeptutor start --dev`.
+  // Keep the production build used by `axonai start` separate from the
+  // `.next` development cache used by the explicit `axonai start --dev`.
   // Without separate directories either command can invalidate the other
   // process while it is running.
-  distDir: process.env.DEEPTUTOR_NEXT_DIST_DIR || ".next",
+  distDir: process.env.AXONAI_NEXT_DIST_DIR || ".next",
 
   // Expose the build-time version to the browser so the sidebar badge
   // can compare it against GitHub's latest release.

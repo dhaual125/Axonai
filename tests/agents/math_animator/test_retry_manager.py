@@ -4,9 +4,9 @@ import asyncio
 
 import pytest
 
-from deeptutor.agents.math_animator.models import GeneratedCode, RenderResult, VisualReviewResult
-from deeptutor.agents.math_animator.renderer import ManimRenderError
-from deeptutor.agents.math_animator.retry_manager import CodeRetryManager
+from axonai.agents.math_animator.models import GeneratedCode, RenderResult, VisualReviewResult
+from axonai.agents.math_animator.renderer import ManimRenderError
+from axonai.agents.math_animator.retry_manager import CodeRetryManager
 
 
 class _FakeRenderer:

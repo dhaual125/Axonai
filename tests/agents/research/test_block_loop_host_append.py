@@ -17,8 +17,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from deeptutor.agents.research.data_structures import DynamicTopicQueue, ToolTrace
-from deeptutor.agents.research.pipeline import (
+from axonai.agents.research.data_structures import DynamicTopicQueue, ToolTrace
+from axonai.agents.research.pipeline import (
     LABEL_APPEND,
     LABEL_FINISH,
     LABEL_THINK,
@@ -26,10 +26,10 @@ from deeptutor.agents.research.pipeline import (
     ResearchPipeline,
     _BlockLoopHost,
 )
-from deeptutor.agents.research.utils.citation_manager import CitationManager
-from deeptutor.core.agentic.tool_dispatch import DispatchOutcome
-from deeptutor.core.context import UnifiedContext
-from deeptutor.core.stream_bus import StreamBus
+from axonai.agents.research.utils.citation_manager import CitationManager
+from axonai.core.agentic.tool_dispatch import DispatchOutcome
+from axonai.core.context import UnifiedContext
+from axonai.core.stream_bus import StreamBus
 
 
 def _make_pipeline(monkeypatch: pytest.MonkeyPatch) -> ResearchPipeline:
@@ -43,9 +43,9 @@ def _make_pipeline(monkeypatch: pytest.MonkeyPatch) -> ResearchPipeline:
         api_version = None
         extra_headers = {}
 
-    monkeypatch.setattr("deeptutor.agents.research.pipeline.get_llm_config", lambda: _FakeLLM())
+    monkeypatch.setattr("axonai.agents.research.pipeline.get_llm_config", lambda: _FakeLLM())
     monkeypatch.setattr(
-        "deeptutor.agents.research.pipeline.get_tool_registry", lambda: _FakeRegistry()
+        "axonai.agents.research.pipeline.get_tool_registry", lambda: _FakeRegistry()
     )
     return ResearchPipeline(language="en", runtime_config={"queue": {"max_length": 5}})
 
@@ -154,14 +154,14 @@ def _make_pipeline_with_registry(
         api_version = None
         extra_headers = {}
 
-    monkeypatch.setattr("deeptutor.agents.research.pipeline.get_llm_config", lambda: _FakeLLM())
-    monkeypatch.setattr("deeptutor.agents.research.pipeline.get_tool_registry", lambda: registry)
-    monkeypatch.setattr("deeptutor.agents.research.pipeline.user_has_memory", lambda: False)
-    monkeypatch.setattr("deeptutor.agents.research.pipeline.user_has_notebooks", lambda: False)
+    monkeypatch.setattr("axonai.agents.research.pipeline.get_llm_config", lambda: _FakeLLM())
+    monkeypatch.setattr("axonai.agents.research.pipeline.get_tool_registry", lambda: registry)
+    monkeypatch.setattr("axonai.agents.research.pipeline.user_has_memory", lambda: False)
+    monkeypatch.setattr("axonai.agents.research.pipeline.user_has_notebooks", lambda: False)
     # code_execution is now auto-mounted under sandbox availability; simulate a
     # configured sandbox so the block loop exposes it as an evidence tool.
     monkeypatch.setattr(
-        "deeptutor.agents.research.pipeline.exec_capability_available", lambda: True
+        "axonai.agents.research.pipeline.exec_capability_available", lambda: True
     )
     return ResearchPipeline(
         language="en",

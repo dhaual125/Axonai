@@ -66,7 +66,7 @@ test("Codex OAuth response types expose remote-login guidance", () => {
     callback_forward_port: 4782,
     redirect_uri: "http://localhost:1457/auth/callback",
     ssh_forward_command:
-      "ssh -N -L 1457:127.0.0.1:4782 <ssh-user>@deeptutor.example.com",
+      "ssh -N -L 1457:127.0.0.1:4782 <ssh-user>@axonai.example.com",
   };
   const current = waitingStatus();
 
@@ -74,7 +74,7 @@ test("Codex OAuth response types expose remote-login guidance", () => {
   assert.equal(login.callback_forward_port, 4782);
   assert.equal(
     login.ssh_forward_command,
-    "ssh -N -L 1457:127.0.0.1:4782 <ssh-user>@deeptutor.example.com",
+    "ssh -N -L 1457:127.0.0.1:4782 <ssh-user>@axonai.example.com",
   );
   assert.equal(current.callback_forward_port, 4782);
   assert.equal(current.redirect_uri, "http://localhost:1457/auth/callback");
@@ -136,7 +136,7 @@ test("Codex remote guidance prefers status expiry and only falls back to the mat
     callback_forward_port: 4782,
     redirect_uri: "http://localhost:1457/auth/callback",
     ssh_forward_command:
-      "ssh -N -L 1457:127.0.0.1:4782 <ssh-user>@deeptutor.example.com",
+      "ssh -N -L 1457:127.0.0.1:4782 <ssh-user>@axonai.example.com",
   };
   const waiting = waitingStatus({ expires_in: 42 });
 
@@ -170,8 +170,8 @@ test("Codex OAuth recognizes loopback hostnames", () => {
 
   for (const hostname of [
     "192.168.1.10",
-    "deeptutor.example.com",
-    "deeptutor.example.com.",
+    "axonai.example.com",
+    "axonai.example.com.",
     "localhost..",
     "app.localhost..",
     "10.0.0.8",
@@ -187,8 +187,8 @@ test("Codex OAuth recognizes loopback hostnames", () => {
 
 test("Codex OAuth builds SSH forwarding guidance for the current server", () => {
   assert.equal(
-    buildSshForwardCommand(1457, "deeptutor.example.com", 4782),
-    "ssh -N -L 1457:127.0.0.1:4782 <ssh-user>@deeptutor.example.com",
+    buildSshForwardCommand(1457, "axonai.example.com", 4782),
+    "ssh -N -L 1457:127.0.0.1:4782 <ssh-user>@axonai.example.com",
   );
   assert.equal(
     buildSshForwardCommand(1457, "", 4782),
@@ -229,7 +229,7 @@ test("Codex OAuth reports a stable error for an invalid successful response", as
       assert.equal(error.code, "invalid_response");
       assert.equal(
         error.message,
-        "DeepTutor returned an invalid Codex OAuth response.",
+        "AxonAI returned an invalid Codex OAuth response.",
       );
       assert.equal(error.message.includes(responseBody), false);
       assert.equal(error.message.includes("text/html"), false);

@@ -220,9 +220,9 @@ test("settings-context: backend values override localStorage values during sync"
 
   // Simulate localStorage having different (old/stale) values
   mockLocalStorage = {
-    "deeptutor.codeBlockShowLineNumbers": "false",
-    "deeptutor.codeBlockWrapLongLines": "false",
-    "deeptutor.codeBlockTheme": "oneDark",
+    "axonai.codeBlockShowLineNumbers": "false",
+    "axonai.codeBlockWrapLongLines": "false",
+    "axonai.codeBlockTheme": "oneDark",
   };
 
   // Backend returns true values

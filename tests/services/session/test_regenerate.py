@@ -17,9 +17,9 @@ from unittest.mock import patch
 
 import pytest
 
-from deeptutor.core.stream import StreamEvent, StreamEventType
-from deeptutor.services.session.sqlite_store import SQLiteSessionStore
-from deeptutor.services.session.turn_runtime import (
+from axonai.core.stream import StreamEvent, StreamEventType
+from axonai.services.session.sqlite_store import SQLiteSessionStore
+from axonai.services.session.turn_runtime import (
     TurnRuntimeManager,
     _extract_regenerate_flag,
 )
@@ -309,15 +309,15 @@ class TestRegenerateLastTurn:
             refresh_calls.append(event)
 
         monkeypatch.setattr(
-            "deeptutor.services.llm.config.get_llm_config", lambda: SimpleNamespace()
+            "axonai.services.llm.config.get_llm_config", lambda: SimpleNamespace()
         )
         monkeypatch.setattr(
-            "deeptutor.services.session.context_builder.ContextBuilder",
+            "axonai.services.session.context_builder.ContextBuilder",
             FakeContextBuilder,
         )
-        monkeypatch.setattr("deeptutor.runtime.orchestrator.ChatOrchestrator", FakeOrchestrator)
+        monkeypatch.setattr("axonai.runtime.orchestrator.ChatOrchestrator", FakeOrchestrator)
         monkeypatch.setattr(
-            "deeptutor.services.memory.get_memory_store",
+            "axonai.services.memory.get_memory_store",
             lambda: SimpleNamespace(
                 read_l3_concat=lambda: "",
                 emit=tracking_emit,

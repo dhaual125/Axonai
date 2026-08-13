@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from deeptutor.runtime import launcher
+from axonai.runtime import launcher
 
 
 class _FakeTty:
@@ -370,7 +370,7 @@ def test_source_production_build_is_reused_until_an_input_changes(
     calls: list[tuple[list[str], Path, str]] = []
 
     def _run(command, cwd, env, **_kwargs):
-        calls.append((list(command), Path(cwd), env["DEEPTUTOR_NEXT_DIST_DIR"]))
+        calls.append((list(command), Path(cwd), env["AXONAI_NEXT_DIST_DIR"]))
         next_env.write_text("// production dist types\n", encoding="utf-8")
         dist = source / launcher.SOURCE_PRODUCTION_DIST_DIR
         (dist / "standalone").mkdir(parents=True, exist_ok=True)
@@ -409,8 +409,8 @@ def test_start_uses_ipv4_loopback_for_frontend_proxy(
     monkeypatch: pytest.MonkeyPatch,
     resolved_backend_port: int,
 ) -> None:
-    from deeptutor.services import config as config_module
-    from deeptutor.services import setup as setup_module
+    from axonai.services import config as config_module
+    from axonai.services import setup as setup_module
 
     settings_dir = tmp_path / "data" / "user" / "settings"
     settings = config_module.LaunchSettings(
@@ -468,4 +468,4 @@ def test_start_uses_ipv4_loopback_for_frontend_proxy(
     with pytest.raises(RuntimeError, match="captured launch environment"):
         launcher.start(tmp_path)
 
-    assert captured_env["DEEPTUTOR_API_BASE_URL"] == (f"http://127.0.0.1:{resolved_backend_port}")
+    assert captured_env["AXONAI_API_BASE_URL"] == (f"http://127.0.0.1:{resolved_backend_port}")

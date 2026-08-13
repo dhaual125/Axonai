@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from deeptutor.capabilities.mastery.loop import MasteryLoopCapability
-from deeptutor.core.context import UnifiedContext
-from deeptutor.learning.models import LearningProgress, PendingQuestion
-from deeptutor.learning.storage import LearningStore
+from axonai.capabilities.mastery.loop import MasteryLoopCapability
+from axonai.core.context import UnifiedContext
+from axonai.learning.models import LearningProgress, PendingQuestion
+from axonai.learning.storage import LearningStore
 
 
 def _use_store_root(monkeypatch, root: Path) -> None:

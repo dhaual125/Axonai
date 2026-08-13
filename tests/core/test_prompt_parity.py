@@ -7,11 +7,11 @@ from typing import Any, Iterable
 import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-AGENTS_DIR = PROJECT_ROOT / "deeptutor" / "agents"
-# Modules that live outside deeptutor/agents/ but still own prompts.
+AGENTS_DIR = PROJECT_ROOT / "axonai" / "agents"
+# Modules that live outside axonai/agents/ but still own prompts.
 EXTRA_PROMPT_MODULE_DIRS = (
-    PROJECT_ROOT / "deeptutor" / "book",
-    PROJECT_ROOT / "deeptutor" / "co_writer",
+    PROJECT_ROOT / "axonai" / "book",
+    PROJECT_ROOT / "axonai" / "co_writer",
 )
 
 # Template placeholders are expected to be like {topic}, {knowledge_title}, etc.

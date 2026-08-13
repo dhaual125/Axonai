@@ -7,10 +7,10 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from deeptutor.partners.bus.events import OutboundMessage
-from deeptutor.partners.bus.queue import MessageBus
-from deeptutor.partners.channels import mattermost as mm_module
-from deeptutor.partners.channels.mattermost import MattermostChannel, MattermostConfig
+from axonai.partners.bus.events import OutboundMessage
+from axonai.partners.bus.queue import MessageBus
+from axonai.partners.channels import mattermost as mm_module
+from axonai.partners.channels.mattermost import MattermostChannel, MattermostConfig
 
 
 def _make_channel(**overrides) -> MattermostChannel:

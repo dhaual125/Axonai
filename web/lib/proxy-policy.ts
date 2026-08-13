@@ -16,7 +16,7 @@ export function isCodexCallbackPath(pathname: string): boolean {
 }
 
 // Paths whose responses come from the backend, not the Next app. The middleware
-// rewrites these to DEEPTUTOR_API_BASE_URL so the browser can use frontend-
+// rewrites these to AXONAI_API_BASE_URL so the browser can use frontend-
 // relative URLs (e.g. `:3782/api/v1/...` or `.../ws`) and let the rewrite
 // bridge the origin gap.
 export function isBackendPath(pathname: string): boolean {

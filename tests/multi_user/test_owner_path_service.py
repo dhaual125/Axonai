@@ -8,13 +8,13 @@ resolve to the human who owns the partner (#711), while workspace-keyed assets
 
 from __future__ import annotations
 
-from deeptutor.multi_user.context import reset_current_user, set_current_user
-from deeptutor.multi_user.paths import (
+from axonai.multi_user.context import reset_current_user, set_current_user
+from axonai.multi_user.paths import (
     get_admin_path_service,
     get_current_path_service,
     get_owner_path_service,
 )
-from deeptutor.services.partners.scope import (
+from axonai.services.partners.scope import (
     is_partner_user_id,
     partner_user,
     partner_user_id,

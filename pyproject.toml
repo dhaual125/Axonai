@@ -1,4 +1,4 @@
-# Python project configuration for DeepTutor
+# Python project configuration for AxonAI
 # This file configures Black, Ruff, and other Python tools
 
 [build-system]
@@ -6,7 +6,7 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "deeptutor"
+name = "axonai"
 dynamic = ["version"]
 description = "An agent-native intelligent learning companion with multi-agent collaboration and RAG"
 # Capped below 3.14 on purpose (issue #664): on 3.14 pip can't find wheels for
@@ -37,7 +37,7 @@ dependencies = [
     "rich>=13.0.0",
     "prompt_toolkit>=3.0.36",
     "pyte>=0.8.1",  # in-memory terminal emulator: scrape Claude Code's /model TUI on sync
-    # Full app dependencies included by default for `pip install deeptutor`.
+    # Full app dependencies included by default for `pip install axonai`.
     "anthropic>=0.30.0",
     "dashscope>=1.14.0",
     "perplexityai>=0.1.0",
@@ -69,18 +69,18 @@ dependencies = [
     "loguru>=0.7.3,<1.0.0",
     "json-repair>=0.57.0,<1.0.0",
     # Process-tree memory readings for /api/v1/system/memory. Soft dependency:
-    # deeptutor.runtime.memory_probe imports it lazily and falls back to /proc,
+    # axonai.runtime.memory_probe imports it lazily and falls back to /proc,
     # so a missing wheel costs the settings strip, not the app.
     "psutil>=5.9.0,<8.0.0",
 ]
 
 [project.scripts]
-deeptutor = "deeptutor_cli.main:main"
+axonai = "axonai_cli.main:main"
 
 [project.optional-dependencies]
 # Compatibility extra for source installs and older docs. These packages are
-# already included in the public `deeptutor` wheel; the local CLI-only project
-# under `packaging/deeptutor-cli` uses the same list without Web assets/server deps.
+# already included in the public `axonai` wheel; the local CLI-only project
+# under `packaging/axonai-cli` uses the same list without Web assets/server deps.
 cli = [
     # LLM provider SDKs
     "anthropic>=0.30.0",
@@ -109,9 +109,9 @@ cli = [
 ]
 
 # Compatibility extra for source installs and older docs. These packages are
-# already included in the public `deeptutor` wheel.
+# already included in the public `axonai` wheel.
 server = [
-    "deeptutor[cli]",
+    "axonai[cli]",
     "fastapi>=0.100.0",
     "uvicorn[standard]>=0.24.0",
     "websockets>=12.0",
@@ -129,7 +129,7 @@ server = [
 # Partners run on the chat agent loop, so there is no engine here — just the
 # IM platform SDKs and the MCP client used for deferred tools.
 partners = [
-    "deeptutor[server]",
+    "axonai[server]",
     "mcp>=1.26.0,<2.0.0",
     "python-telegram-bot[socks]>=22.6,<23.0",
     "wecom-aibot-sdk>=1.0.8,<2.0.0",
@@ -156,7 +156,7 @@ partners = [
 ]
 
 # Optional document-parsing engines for the shared parse layer
-# (deeptutor/services/parsing). MinerU is an external CLI / hosted API and is
+# (axonai/services/parsing). MinerU is an external CLI / hosted API and is
 # not a pip dependency. Engines import lazily, so these stay opt-in and an
 # absent engine simply reports unavailable in Settings → Document Parsing.
 parse-markitdown = ["markitdown[pdf,docx,pptx,xlsx]>=0.0.1a2"]
@@ -168,13 +168,13 @@ parse-docling = ["docling>=2.0.0"]
 # "lightweight, runs on a Pi, extracts images" point of this engine.
 parse-pymupdf4llm = ["pymupdf4llm>=0.0.17,<1.0"]
 parse = [
-    "deeptutor[parse-markitdown]",
-    "deeptutor[parse-docling]",
-    "deeptutor[parse-pymupdf4llm]",
+    "axonai[parse-markitdown]",
+    "axonai[parse-docling]",
+    "axonai[parse-pymupdf4llm]",
 ]
 
-# Legacy alias kept for one release: `pip install deeptutor[tutorbot]`.
-tutorbot = ["deeptutor[partners]"]
+# Legacy alias kept for one release: `pip install axonai[tutorbot]`.
+tutorbot = ["axonai[partners]"]
 
 # Matrix (Element) channel for partners. Mirrors requirements/matrix.txt.
 # Default Matrix install is non-E2EE so it works without libolm/python-olm.
@@ -186,7 +186,7 @@ matrix = [
 
 # Optional Matrix E2EE addon. Mirrors requirements/matrix-e2e.txt and requires libolm.
 matrix-e2e = [
-    "deeptutor[matrix]",
+    "axonai[matrix]",
     "matrix-nio[e2e]>=0.25.2,<1.0.0",
 ]
 
@@ -200,7 +200,7 @@ math-animator = ["manim>=0.19.0"]
 # 3.x API (see services/rag/pipelines/graphrag/engine.py). Every graphrag 3.x
 # release is capped at python <3.14; the `python_version` marker mirrors that
 # so on 3.14+ the extra resolves to a no-op instead of an unsatisfiable hard
-# dep — otherwise pip backtracks deeptutor to the last extra-free version
+# dep — otherwise pip backtracks axonai to the last extra-free version
 # (1.4.5) and silently downgrades. Floor is 3.0.1 (3.0.0/3.0.3 were yanked).
 graphrag = ["graphrag>=3.0.1,<4.0.0; python_version < '3.14'"]
 
@@ -216,7 +216,7 @@ rag-lightrag = ["raganything>=1.0.1,<2.0.0; python_version < '3.14'"]
 
 # Dev/test tooling. Mirrors requirements/dev.txt.
 dev = [
-    "deeptutor[server]",
+    "axonai[server]",
     "pytest>=7.0.0",
     "pytest-asyncio>=0.23.0",
     "pre-commit>=3.0.0",
@@ -233,29 +233,29 @@ dev = [
 
 # Everything: server + partners + non-E2EE matrix + math-animator + dev tools.
 all = [
-    "deeptutor[partners]",
-    "deeptutor[matrix]",
-    "deeptutor[math-animator]",
-    "deeptutor[dev]",
+    "axonai[partners]",
+    "axonai[matrix]",
+    "axonai[math-animator]",
+    "axonai[dev]",
 ]
 
 [tool.setuptools]
 include-package-data = true
 
 [tool.setuptools.dynamic]
-version = {attr = "deeptutor.__version__.__version__"}
+version = {attr = "axonai.__version__.__version__"}
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["deeptutor*", "deeptutor_cli*"]
+include = ["axonai*", "axonai_cli*"]
 
 [tool.setuptools.package-data]
-# Runtime data shipped inside the deeptutor package: prompt YAMLs (loaded by
-# PromptManager from PACKAGE_ROOT/deeptutor/.../prompts/*.yaml), markdown
+# Runtime data shipped inside the axonai package: prompt YAMLs (loaded by
+# PromptManager from PACKAGE_ROOT/axonai/.../prompts/*.yaml), markdown
 # templates (builtin SKILL.md files, vision_solver prompts), and helper shell
-# scripts. Without these, ``pip install deeptutor`` ships a wheel missing
+# scripts. Without these, ``pip install axonai`` ships a wheel missing
 # every agent prompt and capability fails at first use.
-deeptutor = [
+axonai = [
     "**/*.yaml",
     "**/*.yml",
     "**/*.md",
@@ -264,8 +264,8 @@ deeptutor = [
     "**/*.j2",
     "**/*.jinja",
 ]
-deeptutor_cli = ["**/*.md"]
-deeptutor_web = ["**/*", ".next/**/*"]
+axonai_cli = ["**/*.md"]
+axonai_web = ["**/*", ".next/**/*"]
 
 # ============================================
 # Black code formatter configuration
@@ -395,7 +395,7 @@ line-ending = "auto"
 # Ruff import sorting (isort replacement)
 # ============================================
 [tool.ruff.lint.isort]
-known-first-party = ["deeptutor", "deeptutor_cli", "scripts"]
+known-first-party = ["axonai", "axonai_cli", "scripts"]
 force-sort-within-sections = true
 split-on-trailing-comma = true
 
@@ -418,7 +418,7 @@ max-complexity = 10
 # Pytest configuration
 # ============================================
 [tool.pytest.ini_options]
-testpaths = ["tests", "deeptutor/learning/tests"]
+testpaths = ["tests", "axonai/learning/tests"]
 pythonpath = ["."]
 markers = [
     "asyncio: mark async tests that require pytest-asyncio",
@@ -457,7 +457,7 @@ module = "tests.*"
 ignore_errors = true
 
 [[tool.mypy.overrides]]
-module = "deeptutor.tools.*"
+module = "axonai.tools.*"
 ignore_errors = true  # Some tools may have dynamic imports
 
 # ============================================

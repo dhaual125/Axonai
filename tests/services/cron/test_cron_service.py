@@ -7,7 +7,7 @@ import time
 
 import pytest
 
-from deeptutor.services.cron.service import (
+from axonai.services.cron.service import (
     CronOwner,
     CronSchedule,
     CronService,

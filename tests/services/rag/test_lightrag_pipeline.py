@@ -21,17 +21,17 @@ import types
 
 import pytest
 
-from deeptutor.services.rag.factory import (
+from axonai.services.rag.factory import (
     LIGHTRAG_PROVIDER,
     get_pipeline,
     list_pipelines,
     normalize_provider_name,
 )
-from deeptutor.services.rag.index_versioning import resolve_storage_dir_for_read
-from deeptutor.services.rag.pipelines.lightrag import config as lr_config
-from deeptutor.services.rag.pipelines.lightrag import engine, storage
-from deeptutor.services.rag.pipelines.lightrag.pipeline import LightRagPipeline
-from deeptutor.services.rag.pipelines.lightrag.worker import run_in_worker_loop
+from axonai.services.rag.index_versioning import resolve_storage_dir_for_read
+from axonai.services.rag.pipelines.lightrag import config as lr_config
+from axonai.services.rag.pipelines.lightrag import engine, storage
+from axonai.services.rag.pipelines.lightrag.pipeline import LightRagPipeline
+from axonai.services.rag.pipelines.lightrag.worker import run_in_worker_loop
 
 # --------------------------------------------------------------------------- #
 # factory routing + config
@@ -201,8 +201,8 @@ def test_embedding_func_returns_numpy_array(monkeypatch) -> None:
             del input_type
             return [[1, 2, 3] for _ in texts]
 
-    monkeypatch.setattr("deeptutor.services.embedding.get_embedding_config", lambda: _Config())
-    monkeypatch.setattr("deeptutor.services.embedding.get_embedding_client", lambda: _Client())
+    monkeypatch.setattr("axonai.services.embedding.get_embedding_config", lambda: _Config())
+    monkeypatch.setattr("axonai.services.embedding.get_embedding_client", lambda: _Client())
 
     bridge = _RecordingBridge()
     embedding = lr_config.build_embedding_func(io_bridge=bridge)
@@ -227,8 +227,8 @@ def test_embedding_func_maps_lightrag_query_and_document_context(monkeypatch) ->
             calls.append((list(texts), input_type))
             return [[1, 2, 3] for _ in texts]
 
-    monkeypatch.setattr("deeptutor.services.embedding.get_embedding_config", lambda: _Config())
-    monkeypatch.setattr("deeptutor.services.embedding.get_embedding_client", lambda: _Client())
+    monkeypatch.setattr("axonai.services.embedding.get_embedding_config", lambda: _Config())
+    monkeypatch.setattr("axonai.services.embedding.get_embedding_client", lambda: _Client())
 
     embedding = lr_config.build_embedding_func()
     asyncio.run(embedding.func(["question"], context="query", _priority=1))
@@ -258,7 +258,7 @@ def test_lightrag_llm_adapter_preserves_messages_and_drops_extra_kwargs(
 
             return model_func
 
-    monkeypatch.setattr("deeptutor.services.llm.get_llm_client", lambda: _Client())
+    monkeypatch.setattr("axonai.services.llm.get_llm_client", lambda: _Client())
 
     bridge = _RecordingBridge()
     func = lr_config.build_llm_model_func(io_bridge=bridge)
@@ -296,7 +296,7 @@ def test_lightrag_vision_adapter_preserves_messages(monkeypatch) -> None:
 
             return model_func
 
-    monkeypatch.setattr("deeptutor.services.llm.get_llm_client", lambda: _Client())
+    monkeypatch.setattr("axonai.services.llm.get_llm_client", lambda: _Client())
 
     bridge = _RecordingBridge()
     func = lr_config.build_vision_model_func(io_bridge=bridge)
@@ -319,7 +319,7 @@ def test_build_rag_skips_raganything_parser_install_check(monkeypatch) -> None:
     """Regression for issue #594.
 
     RAG-Anything validates its *default* parser (``mineru``) at LightRAG-init
-    time, even though DeepTutor only ever inserts a pre-parsed ``content_list``
+    time, even though AxonAI only ever inserts a pre-parsed ``content_list``
     and never uses RAG-Anything's parser. ``build_rag`` must pre-satisfy that
     check so indexing with a different parse engine (e.g. pymupdf4llm) doesn't
     hard-fail when MinerU is absent.
@@ -438,7 +438,7 @@ def _stub_engine(monkeypatch, answer: str = "ANSWER") -> list[dict]:
 
 
 def _stub_parse(monkeypatch, *, blocks=None, markdown: str = "# md") -> None:
-    from deeptutor.services.parsing.types import ParsedDocument
+    from axonai.services.parsing.types import ParsedDocument
 
     class _Service:
         def parse(self, path, **_):
@@ -449,12 +449,12 @@ def _stub_parse(monkeypatch, *, blocks=None, markdown: str = "# md") -> None:
                 engine="fake",
             )
 
-    monkeypatch.setattr("deeptutor.services.parsing.get_parse_service", lambda: _Service())
+    monkeypatch.setattr("axonai.services.parsing.get_parse_service", lambda: _Service())
 
 
 def test_indexing_isolated_from_owner_loop_with_context_and_progress(tmp_path, monkeypatch) -> None:
     """Regression for #761: local JSON work must not stall service I/O."""
-    from deeptutor.services.parsing.types import ParsedDocument
+    from axonai.services.parsing.types import ParsedDocument
 
     request_scope = contextvars.ContextVar("lightrag_test_scope", default="missing")
     captured: dict[str, object] = {"inserts": [], "progress": [], "parse_threads": []}
@@ -508,7 +508,7 @@ def test_indexing_isolated_from_owner_loop_with_context_and_progress(tmp_path, m
         captured["build_thread"] = threading.get_ident()
         return _BlockingRag(working_dir, io_bridge)
 
-    monkeypatch.setattr("deeptutor.services.parsing.get_parse_service", lambda: _ParseService())
+    monkeypatch.setattr("axonai.services.parsing.get_parse_service", lambda: _ParseService())
     monkeypatch.setattr(engine, "build_rag", fake_build_rag)
     _force_available(monkeypatch, True)
 
